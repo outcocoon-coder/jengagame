@@ -5,15 +5,18 @@
 <title>내기 당첨 | 행운 당첨 — 3D 젠가</title>
 <style>
 :root{color-scheme:dark;--bg:#10151f;--panel:#1a2230;--line:#303c50;--muted:#aebacc;--gold:#e9bf85;--red:#ff7884;--blue:#78b8ff;--white:#e4eaf3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f6fa;font:15px/1.5 system-ui,-apple-system,'Malgun Gothic',sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;background:#273347;border:1px solid #40516a;border-radius:10px;padding:10px 14px;font-weight:700;touch-action:manipulation}button:hover{background:#35445b}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button:disabled{opacity:.42;cursor:not-allowed}.primary{background:#e9bf85;color:#21170e;border-color:#e9bf85}.primary:hover{background:#f6d6a6}.shell{max-width:1200px;margin:auto;padding:20px 20px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:800}h1{font-size:clamp(23px,4vw,34px);line-height:1.2;margin:4px 0}.sub{color:var(--muted);font-size:12px}.actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 14px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:25px;font-variant-numeric:tabular-nums;line-height:1.25}.stat strong span{font-size:13px;color:var(--muted)}.red{color:var(--red)}.blue{color:var(--blue)}.white{color:var(--white)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px}.stage{position:relative;height:clamp(470px,68vh,760px);min-width:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#344256,#131b28 72%)}#view{position:absolute;inset:0;touch-action:none}#view canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}.stageTop{position:absolute;inset:12px 12px auto;display:flex;justify-content:space-between;gap:8px;pointer-events:none;align-items:flex-start}.pill{border:1px solid #ffffff24;background:#141c2bdf;border-radius:12px;padding:9px 12px;max-width:78%;backdrop-filter:blur(8px)}.pill b{display:block;font-size:16px;color:var(--gold)}.pill small{color:#c4d0de;font-size:12px}.stageTop button{pointer-events:auto;font-size:12px}.stageBottom{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:center;pointer-events:none}.hint{padding:7px 12px;border-radius:20px;background:#101722d9;color:#d3dbe8;font-size:12px;text-align:center}.side{display:flex;flex-direction:column;gap:10px;min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.panel h2{font-size:15px;margin:0 0 9px}.panel p{font-size:13px;color:var(--muted);margin:5px 0}.legend{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}.dot{width:10px;height:10px;border-radius:50%;flex:none}.legend span:last-child{margin-left:auto;color:var(--muted)}#history{list-style:none;padding:0;margin:0;max-height:270px;overflow:auto}#history li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}#history li:last-child{border:0}#history small{display:block;color:var(--muted)}.players{display:flex;flex-wrap:wrap;gap:5px}.player{border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.player.active{border-color:var(--gold);color:var(--gold)}.foot{color:var(--muted);font-size:12px;margin:10px 2px}.overlay{position:fixed;inset:0;z-index:20;background:#080c14cc;display:grid;place-items:center;padding:16px;backdrop-filter:blur(7px)}[hidden]{display:none!important}.modal{width:min(100%,550px);max-height:90dvh;overflow:auto;background:#1b2636;border:1px solid #43526b;border-radius:20px;padding:22px;box-shadow:0 24px 90px #0008;position:relative}.modal h2{margin:0 0 10px;font-size:23px}.modal h3{font-size:14px;margin:16px 0 7px}.modal p{color:var(--muted);margin:7px 0}.modalHead{display:flex;align-items:center;justify-content:space-between;gap:10px}.modalHead button{padding:5px 10px}.edit{display:flex;gap:7px;margin:6px 0}.edit input{flex:1;min-width:0}input,textarea{color:#f4f6fa;background:#111a28;border:1px solid #445169;border-radius:8px;padding:9px 11px;width:100%}textarea{resize:vertical;min-height:65px}.formActions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.error{color:#ff9a9a!important}.result{text-align:center;overflow:hidden;--prize:#e4eaf3;border-color:var(--prize);max-width:460px}.result .type{font-size:15px;letter-spacing:.12em;color:var(--prize);font-weight:800}.result h2{font-size:clamp(24px,6vw,36px);overflow-wrap:anywhere;color:var(--prize);margin:8px 0}.result .award{font-size:clamp(19px,5vw,27px);color:#fff;font-weight:800;overflow-wrap:anywhere}.result button{margin-top:15px;width:100%}.model3d{height:130px;display:grid;place-items:center;perspective:550px;margin:10px auto}.cube{width:132px;height:43px;position:relative;transform-style:preserve-3d;animation:spin 3s linear infinite;color:var(--prize)}.cube i{position:absolute;display:block;background:currentColor;border:1px solid #ffffff55;box-shadow:inset 0 0 15px #0003;border-radius:2px}.cube .front,.cube .back{width:132px;height:43px}.cube .front{transform:translateZ(21px)}.cube .back{transform:rotateY(180deg) translateZ(21px)}.cube .top,.cube .bottom{width:132px;height:42px}.cube .top{transform:rotateX(90deg) translateZ(21px)}.cube .bottom{transform:rotateX(-90deg) translateZ(21px);filter:brightness(.72)}.cube .left,.cube .right{width:42px;height:43px;left:45px}.cube .left{transform:rotateY(-90deg) translateZ(66px);filter:brightness(.7)}.cube .right{transform:rotateY(90deg) translateZ(66px);filter:brightness(.8)}@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:21}.loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:22px;z-index:5;background:#172131;color:#c9d3e0}.loading b{color:white;font-size:19px}.loading button{margin:14px auto 0}.tag{font-size:11px;font-weight:800;color:var(--gold)}@media(max-width:800px){.shell{padding:12px}.layout{grid-template-columns:1fr}.stage{height:clamp(420px,65dvh,670px)}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:last-child{grid-column:1/-1}.stat{padding:8px 10px}.stat strong{font-size:22px}.actions button{font-size:12px;padding:8px 10px}}@media(max-width:480px){header{align-items:flex-start;flex-direction:column;gap:8px}.actions{justify-content:flex-start}.stage{height:clamp(380px,59dvh,590px)}.stat small{font-size:11px}.stat strong{font-size:20px}.stat{padding:8px}.stats{gap:5px}.side{gap:7px}.panel{padding:10px}.pill{padding:7px 9px}.pill b{font-size:14px}.pill small{font-size:11px}.hint{font-size:11px}}@media(prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-22deg) rotateY(25deg)}}
+
+/* 시점 이동 모드 표시: 기존 버튼 스타일을 유지하고 활성 상태만 강조합니다. */
+#panMode[aria-pressed="true"]{background:var(--gold);color:#21170e;border-color:var(--gold)}
 </style>
 <!-- CDN 버전을 고정하여 라이브러리 간 호환성을 유지합니다. -->
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/","cannon-es":"https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"}}</script>
 </head>
 <body><main class="shell">
-<header><div><div class="eyebrow">JENGA · LUCKY DRAW</div><h1>내기 당첨 <span style="color:#8794a7">|</span> 행운 당첨</h1><div class="sub">한 블록에 숨겨진 운명, 무너지면 마지막 내기!</div></div><div class="actions"><button id="sound" aria-pressed="true">소리 켜짐</button><button id="settings">게임 설정</button><button id="reset" class="primary">새로 쌓기</button></div></header>
+<header><div><div class="eyebrow">JENGA · LUCKY DRAW</div><h1>내기 당첨 <span style="color:#8794a7">|</span> 행운 당첨</h1><div class="sub">한 블록에 숨겨진 운명, 무너지면 마지막 내기!</div></div><div class="actions"><button id="panMode" type="button" aria-pressed="false" title="켜면 한 손가락 또는 마우스 왼쪽 드래그로 시점을 이동합니다.">시점 이동</button><button id="sound" aria-pressed="true">소리 켜짐</button><button id="settings">게임 설정</button><button id="reset" class="primary">새로 쌓기</button></div></header>
 <section class="stats" aria-label="게임 현황"><div class="stat"><small>남은 블록</small><strong id="remaining">54 <span>/ 54</span></strong></div><div class="stat"><small>내기 당첨</small><strong class="red" id="penaltyCount">0</strong></div><div class="stat"><small>행운 당첨</small><strong class="blue" id="rewardCount">0</strong></div><div class="stat"><small>안전 통과</small><strong class="white" id="safeCount">0</strong></div></section>
 <div class="layout"><section class="stage" aria-label="3D 젠가 게임"><div id="view"></div><div id="loading" class="loading"><b>3D 젠가 준비 중</b><p>Three.js와 물리 엔진을 불러오는 중입니다.</p><button id="retry" hidden onclick="location.reload()">다시 불러오기</button></div><div class="stageTop"><div class="pill"><b id="turn">플레이어 1 · 1턴</b><small id="status" role="status" aria-live="polite">블록을 준비하고 있습니다.</small></div><button id="camera">시점 초기화</button></div></section>
-<aside class="side"><section class="panel"><h2>참가자</h2><div class="players" id="players"></div><p>한 기기에서 순서대로 진행합니다.</p></section><section class="panel"><h2>숨겨진 결과</h2><div class="legend"><i class="dot" style="background:var(--red)"></i> 내기 당첨 <span>35%</span></div><div class="legend"><i class="dot" style="background:var(--blue)"></i> 행운 당첨 <span>35%</span></div><div class="legend"><i class="dot" style="background:var(--white)"></i> 안전 통과 <span>30%</span></div><p>맨 위층은 선택할 수 없습니다. 블록은 다시 쌓지 않습니다.</p><p><b>조작법</b><br>블록 클릭·터치: 빼내기<br>드래그: 회전<br>휠·두 손가락: 확대·축소</p></section><section class="panel"><h2>당첨 기록 <span class="tag" id="historyCount">0회</span></h2><ul id="history"><li style="color:var(--muted)">아직 뽑힌 블록이 없습니다.</li></ul></section></aside></div><p class="foot">물리 기반 복불복 · 실제 탑의 균형에 따라 결과가 달라집니다. 보상과 벌칙의 실행은 참가자 간 합의로 진행하세요.</p></main>
+<aside class="side"><section class="panel"><h2>참가자</h2><div class="players" id="players"></div><p>한 기기에서 순서대로 진행합니다.</p></section><section class="panel"><h2>숨겨진 결과</h2><div class="legend"><i class="dot" style="background:var(--red)"></i> 내기 당첨 <span>35%</span></div><div class="legend"><i class="dot" style="background:var(--blue)"></i> 행운 당첨 <span>35%</span></div><div class="legend"><i class="dot" style="background:var(--white)"></i> 안전 통과 <span>30%</span></div><p>맨 위층은 선택할 수 없습니다. 블록은 다시 쌓지 않습니다.</p><p><b>조작법</b><br>블록 클릭·터치: 빼내기<br>한 손가락·왼쪽 드래그: 회전<br>휠·두 손가락 벌리기: 확대·축소<br>오른쪽 드래그·두 손가락 함께 드래그: 상하·좌우 이동<br><b>시점 이동</b> 버튼을 켜면 한 손가락·왼쪽 드래그로 이동합니다. 다시 끄면 블록 선택과 회전이 가능합니다.</p></section><section class="panel"><h2>당첨 기록 <span class="tag" id="historyCount">0회</span></h2><ul id="history"><li style="color:var(--muted)">아직 뽑힌 블록이 없습니다.</li></ul></section></aside></div><p class="foot">물리 기반 복불복 · 실제 탑의 균형에 따라 결과가 달라집니다. 보상과 벌칙의 실행은 참가자 간 합의로 진행하세요.</p></main>
 <div class="overlay" id="settingsOverlay" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modalHead"><h2 id="settingsTitle">게임 설정</h2><button id="closeSettings" aria-label="설정 닫기">닫기</button></div><p>목록은 저장하면 아직 공개되지 않은 블록에 적용됩니다. 참가자 변경은 다음 게임부터 적용됩니다.</p><h3>참가자 이름 (줄마다 한 명, 1~20명)</h3><textarea id="playerEdit" maxlength="800"></textarea><h3 class="red">내기 당첨 목록</h3><div id="penaltyEdit"></div><button id="addPenalty">+ 내기 추가</button><h3 class="blue">행운 당첨 목록</h3><div id="rewardEdit"></div><button id="addReward">+ 행운 추가</button><p id="settingsError" class="error" role="alert"></p><div class="formActions"><button id="defaults">기본값 복원</button><button id="saveSettings" class="primary">설정 저장</button></div></section></div>
 <div class="overlay" id="resultOverlay" hidden><section id="resultCard" class="modal result" role="dialog" aria-modal="true" aria-labelledby="resultTitle"><div id="resultPlayer" class="sub"></div><div class="model3d" aria-hidden="true"><div class="cube"><i class="front"></i><i class="back"></i><i class="top"></i><i class="bottom"></i><i class="left"></i><i class="right"></i></div></div><div id="resultType" class="type"></div><h2 id="resultTitle"></h2><div id="resultText" class="award"></div><p id="resultNote"></p><button id="next" class="primary">다음 사람 차례</button></section></div><canvas id="fx" aria-hidden="true"></canvas>
 <script type="module">
@@ -38,8 +41,9 @@ function award(type){return type==='safe'?'휴~ 안전합니다! 다음 사람 �
 // 2. Three.js 장면, 절차적 나무결, 카메라
 const view=$('view'),scene=new THREE.Scene();scene.background=new THREE.Color(0x202c3b);scene.fog=new THREE.Fog(0x202c3b,34,85);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;view.appendChild(renderer.domElement);const canvas=renderer.domElement;
-const camera=new THREE.PerspectiveCamera(38,1,.1,120),controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.08;controls.enablePan=false;controls.minDistance=7;controls.maxDistance=32;controls.maxPolarAngle=Math.PI*.49;controls.minPolarAngle=.12;controls.rotateSpeed=.65;controls.zoomSpeed=.8;
-function resetCamera(){const narrow=view.clientWidth<520;camera.position.set(narrow?12:13,11.5,narrow?17:16);controls.target.set(0,5.05,0);controls.update();}
+const camera=new THREE.PerspectiveCamera(38,1,.1,120),controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.08;controls.enablePan=true;controls.screenSpacePanning=true;controls.panSpeed=1;controls.mouseButtons.LEFT=THREE.MOUSE.ROTATE;controls.mouseButtons.RIGHT=THREE.MOUSE.PAN;controls.touches.ONE=THREE.TOUCH.ROTATE;controls.touches.TWO=THREE.TOUCH.DOLLY_PAN;controls.minDistance=7;controls.maxDistance=32;controls.maxPolarAngle=Math.PI*.49;controls.minPolarAngle=.12;controls.rotateSpeed=.65;controls.zoomSpeed=.8;
+// 시점 초기화 전 감쇠로 남은 이동량을 소진하여 초기 위치가 다시 밀리지 않게 합니다.
+function resetCamera(){const damping=controls.enableDamping;controls.enableDamping=false;controls.update();const narrow=view.clientWidth<520;camera.position.set(narrow?12:13,11.5,narrow?17:16);controls.target.set(0,5.05,0);controls.update();controls.enableDamping=damping;}
 function resize(){const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(view);resize();resetCamera();
 scene.add(new THREE.HemisphereLight(0xdce9ff,0x85715a,2.05));const key=new THREE.DirectionalLight(0xffe3bd,3.2);key.position.set(8,17,7);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-10,right:10,top:12,bottom:-10,near:1,far:45});key.shadow.normalBias=.025;key.shadow.bias=-.0002;scene.add(key);const rim=new THREE.DirectionalLight(0x7eacff,1.5);rim.position.set(-9,10,-7);scene.add(rim);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x263446,roughness:.94}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
@@ -65,34 +69,103 @@ function crash(){crack(.85,.26,0,340);tone(76,.7,.12,0,'triangle',30);for(let i=
 // 5. 새 게임과 대시보드
 function status(text){$('status').textContent=text;}
 function dashboard(){const remain=blocks.filter(b=>!b.removed).length;$('remaining').replaceChildren(document.createTextNode(String(remain)+' '),Object.assign(document.createElement('span'),{textContent:'/ 54'}));for(const k of ['penalty','reward','safe'])$(k+'Count').textContent=counts[k];$('turn').textContent=`${players[turnIndex]||'플레이어'} · ${turnNumber}턴`;$('players').replaceChildren(...players.map((name,i)=>{const el=document.createElement('span');el.className='player'+(i===turnIndex?' active':'');el.textContent=name;return el;}));$('historyCount').textContent=records.filter(r=>r.type!=='collapse').length+'회';const list=$('history');list.replaceChildren();if(!records.length){const li=document.createElement('li');li.textContent='아직 뽑힌 블록이 없습니다.';li.style.color='var(--muted)';list.append(li);}else for(const r of [...records].reverse()){const li=document.createElement('li'),b=document.createElement('b'),small=document.createElement('small');b.className=r.type==='penalty'||r.type==='collapse'?'red':r.type==='reward'?'blue':'white';b.textContent=`${r.name} · ${r.type==='collapse'?'탑 붕괴':TYPES[r.type].name}`;small.textContent=r.text;li.append(b,small);list.append(li);} }
-function clearHover(){hover=null;outline.visible=false;canvas.style.cursor='grab';}
+function clearHover(){hover=null;outline.visible=false;canvas.style.cursor=panMode?'move':'grab';}
 function resetGame(){phase='boot';active=null;resultBlock=null;pointerStart=null;pointers.clear();clearHover();$('resultOverlay').hidden=true;stopFX();for(const b of blocks){scene.remove(b.mesh);if(b.inWorld)world.removeBody(b.body);}blocks=[];players=config.players.slice();turnIndex=0;turnNumber=1;counts={penalty:0,reward:0,safe:0};records=[];unstableSince=null;lastActor=null;settingsPaused=false;settingsWasOpen=false;$('settingsOverlay').hidden=true;
 for(let layer=0;layer<LAYERS;layer++)for(let col=0;col<3;col++){const odd=layer%2===1,x=odd?(col-1)*SLOT:0,z=odd?0:(col-1)*SLOT,y=BASE+H/2+layer*PITCH;const mesh=new THREE.Mesh(geometry,woodMat);mesh.position.set(x,y,z);mesh.rotation.y=odd?Math.PI/2:0;mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);const body=new CANNON.Body({mass:.48,material:wood,shape:new CANNON.Box(new CANNON.Vec3(L/2,H/2,W/2)),position:new CANNON.Vec3(x,y,z),linearDamping:.17,angularDamping:.35,allowSleep:true,sleepSpeedLimit:.09,sleepTimeLimit:1.1});body.quaternion.setFromEuler(0,odd?Math.PI/2:0,0);body.addEventListener('collide',hit);world.addBody(body);const type=randomType();const b={mesh,body,layer,col,type,text:award(type),initialY:y,removed:false,inWorld:true};mesh.userData.block=b;blocks.push(b);}
-readyAt=simTime+1.25;status('탑의 균형을 맞추는 중…');dashboard();resetCamera();}
+readyAt=simTime+1.25;status('탑의 균형을 맞추는 중…');dashboard();setPanMode(false);resetCamera();}
 function topLayer(){return Math.max(-1,...blocks.filter(b=>!b.removed).map(b=>b.layer));}
 function eligible(b){return !!b&&!b.removed&&b.layer<topLayer()&&phase==='ready'&&!settingsPaused;}
 // 6. 클릭/터치와 카메라 드래그를 구분합니다.
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 function rayBlock(e){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return null;ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);camera.updateMatrixWorld();scene.updateMatrixWorld(true);ray.setFromCamera(ndc,camera);const hits=ray.intersectObjects(blocks.filter(b=>!b.removed).map(b=>b.mesh),false);return hits[0]?.object.userData.block||null;}
 const pointers=new Set();
-// 포인터가 캔버스 밖에서 끝나거나 OrbitControls가 캡처를 해제해도 입력 상태를 정리합니다.
-function resetPointer(){pointerStart=null;pointers.clear();clearHover();}
+let panMode=false;
+// 시점 이동 모드에서는 OrbitControls의 내부 드래그 상태에 의존하지 않습니다.
+// 캔버스의 입력을 직접 받아 카메라와 관찰 중심을 같은 거리만큼 이동합니다.
+const panPointers=new Map();
+const panRight=new THREE.Vector3(),panUp=new THREE.Vector3(),panDelta=new THREE.Vector3(),panOffset=new THREE.Vector3();
+function moveCamera(dx,dy){
+  if(!Number.isFinite(dx)||!Number.isFinite(dy)||(!dx&&!dy))return;
+  const height=canvas.getBoundingClientRect().height;
+  if(height<=0)return;
+  const distance=camera.position.distanceTo(controls.target);
+  const scale=2*distance*Math.tan(THREE.MathUtils.degToRad(camera.getEffectiveFOV())/2)/height;
+  // 화면의 오른쪽·위쪽 벡터: 카메라가 어느 각도로 회전했더라도 화면 기준으로 이동합니다.
+  camera.updateMatrixWorld(true);
+  panRight.set(1,0,0).applyQuaternion(camera.quaternion);
+  panUp.set(0,1,0).applyQuaternion(camera.quaternion);
+  panDelta.copy(panRight).multiplyScalar(-dx*scale).addScaledVector(panUp,dy*scale);
+  camera.position.add(panDelta);controls.target.add(panDelta);
+  controls.update();camera.updateMatrixWorld(true);
+}
+function pinchCamera(ratio){
+  if(!Number.isFinite(ratio)||ratio<=0)return;
+  panOffset.copy(camera.position).sub(controls.target);
+  const distance=panOffset.length();if(distance<1e-8)return;
+  const next=THREE.MathUtils.clamp(distance*ratio,controls.minDistance,controls.maxDistance);
+  camera.position.copy(controls.target).addScaledVector(panOffset,next/distance);
+  controls.update();camera.updateMatrixWorld(true);
+}
+function panGesture(){
+  const [a,b]=panPointers.values();if(!a)return null;
+  return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,span:Math.hypot(a.x-b.x,a.y-b.y)}:{x:a.x,y:a.y,span:0};
+}
+function cancelPan(){
+  const ids=[...panPointers.keys()];panPointers.clear();
+  for(const id of ids){try{if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);}catch{}}
+}
+function setPanMode(enabled){
+  resetPointer();
+  // 기존 회전의 감쇠 잔량을 먼저 비워 이동 중 시점이 돌아가지 않게 합니다.
+  const damping=controls.enableDamping;controls.enableDamping=false;controls.update();controls.enableDamping=damping;
+  panMode=enabled;
+  // 이동 모드의 포인터는 자체 처리합니다. 휠 확대 및 일반 모드는 기존 OrbitControls 사용.
+  controls.enableRotate=!enabled;
+  $('panMode').setAttribute('aria-pressed',String(enabled));
+  $('panMode').textContent=enabled?'시점 이동 중':'시점 이동';
+  clearHover();
+}
+$('panMode').onclick=()=>setPanMode(!panMode);
+// 포인터가 캔버스 밖에서 끝나거나 화면이 전환되면 입력 상태를 정리합니다.
+function resetPointer(){pointerStart=null;pointers.clear();cancelPan();clearHover();}
 canvas.addEventListener('pointerdown',e=>{
   unlockAudio();
-  if(e.pointerType==='mouse'&&e.button!==0){pointerStart=null;return;}
+  if(panMode){
+    // 캡처 단계에서 직접 처리하여 OrbitControls가 이 제스처를 중복 처리하지 않게 합니다.
+    e.preventDefault();e.stopImmediatePropagation();pointerStart=null;clearHover();
+    if(e.pointerType==='mouse'&&e.button!==0&&e.button!==2)return;
+    if(panPointers.size>=2)return;
+    panPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    try{canvas.setPointerCapture(e.pointerId);}catch{}
+    return;
+  }
   if(e.pointerType==='mouse'&&e.isPrimary)pointers.clear();
   pointers.add(e.pointerId);
+  if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||pointers.size>1){pointerStart=null;clearHover();return;}
   if(pointers.size===1&&e.isPrimary&&e.button===0)pointerStart={id:e.pointerId,x:e.clientX,y:e.clientY,block:rayBlock(e)};
   else pointerStart=null;
 },true);
 window.addEventListener('pointermove',e=>{
+  if(panPointers.has(e.pointerId)){
+    e.preventDefault();e.stopImmediatePropagation();
+    const before=panGesture();panPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});const after=panGesture();
+    if(before&&after){moveCamera(after.x-before.x,after.y-before.y);if(before.span>2&&after.span>2)pinchCamera(before.span/after.span);}
+    return;
+  }
   if(pointerStart&&e.pointerId===pointerStart.id&&Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)>8)pointerStart=null;
-},true);
-canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!pointers.size){const b=rayBlock(e);if(eligible(b)){hover=b;outline.visible=true;canvas.style.cursor='pointer';}else clearHover();}},true);
-// 캡처 단계에서 먼저 클릭을 확정합니다. 드래그 및 멀티터치는 추출하지 않습니다.
+},{capture:true,passive:false});
+canvas.addEventListener('pointermove',e=>{if(!panMode&&e.pointerType==='mouse'&&!pointers.size){const b=rayBlock(e);if(eligible(b)){hover=b;outline.visible=true;canvas.style.cursor='pointer';}else clearHover();}},true);
+function endPan(e){
+  if(!panPointers.has(e.pointerId))return false;
+  panPointers.delete(e.pointerId);e.stopImmediatePropagation();
+  try{if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);}catch{}
+  return true;
+}
+// 캡처 단계에서 먼저 클릭을 확정합니다. 이동 모드와 드래그·멀티터치는 추출하지 않습니다.
 window.addEventListener('pointerup',e=>{
+  if(endPan(e))return;
   const p=pointerStart;pointers.delete(e.pointerId);
-  if(!p||p.id!==e.pointerId)return;
+  if(panMode||!p||p.id!==e.pointerId)return;
   pointerStart=null;
   if(Math.hypot(e.clientX-p.x,e.clientY-p.y)>8)return;
   const r=canvas.getBoundingClientRect();
@@ -101,8 +174,8 @@ window.addEventListener('pointerup',e=>{
   if(eligible(b))startPull(b);
   else if(b&&phase==='ready'&&b.layer===topLayer())status('맨 위층은 선택할 수 없습니다. 다른 층을 선택하세요.');
 },true);
-window.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);if(pointerStart?.id===e.pointerId)pointerStart=null;clearHover();},true);
-canvas.addEventListener('lostpointercapture',e=>{pointers.delete(e.pointerId);if(pointerStart?.id===e.pointerId)pointerStart=null;});
+window.addEventListener('pointercancel',e=>{if(endPan(e))return;pointers.delete(e.pointerId);if(pointerStart?.id===e.pointerId)pointerStart=null;clearHover();},true);
+canvas.addEventListener('lostpointercapture',e=>{panPointers.delete(e.pointerId);pointers.delete(e.pointerId);if(pointerStart?.id===e.pointerId)pointerStart=null;});
 canvas.addEventListener('pointerleave',()=>{clearHover();});
 window.addEventListener('blur',resetPointer);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)resetPointer();});
@@ -180,12 +253,12 @@ function openSettings(){if(!['ready','boot','checking','over','complete'].includ
 function closeSettings(){settingsPaused=false;settingsWasOpen=false;$('settingsOverlay').hidden=true;$('settings').focus();}
 $('settings').onclick=openSettings;$('closeSettings').onclick=closeSettings;$('addPenalty').onclick=()=>row($('penaltyEdit'));$('addReward').onclick=()=>row($('rewardEdit'));$('defaults').onclick=()=>populate(defaults);
 $('saveSettings').onclick=()=>{const c={players:$('playerEdit').value.split('\n').map(x=>x.trim()).filter(Boolean),penalty:[...$('penaltyEdit').querySelectorAll('input')].map(x=>x.value.trim()).filter(Boolean),reward:[...$('rewardEdit').querySelectorAll('input')].map(x=>x.value.trim()).filter(Boolean)};if(!validList(c.players,20)||!validList(c.penalty,50)||!validList(c.reward,50)){$('settingsError').textContent='참가자는 1~20명, 내기와 행운은 각각 1~50개, 각 항목은 120자 이내로 입력하세요.';return;}const changed={penalty:JSON.stringify(config.penalty)!==JSON.stringify(c.penalty),reward:JSON.stringify(config.reward)!==JSON.stringify(c.reward)};config=c;try{localStorage.setItem('jenga-lucky-v1',JSON.stringify(config));}catch{}for(const b of blocks)if(!b.removed&&changed[b.type])b.text=award(b.type);closeSettings();status('설정 저장 완료 · 참가자 변경은 새 게임부터 적용됩니다.');};
-$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'소리 켜짐':'소리 꺼짐';$('sound').setAttribute('aria-pressed',String(soundOn));if(soundOn){unlockAudio();tone(440,.12,.06,0,'sine',440);}else if(audio?.state==='running')audio.suspend().catch(()=>{});};$('reset').onclick=()=>{unlockAudio();if(['pulling','settling','checking','result'].includes(phase)||records.length){if(!confirm('현재 게임과 당첨 기록을 초기화하고 새로 쌓을까요?'))return;}resetGame();};$('camera').onclick=resetCamera;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&settingsWasOpen)closeSettings();});
+$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'소리 켜짐':'소리 꺼짐';$('sound').setAttribute('aria-pressed',String(soundOn));if(soundOn){unlockAudio();tone(440,.12,.06,0,'sine',440);}else if(audio?.state==='running')audio.suspend().catch(()=>{});};$('reset').onclick=()=>{unlockAudio();if(['pulling','settling','checking','result'].includes(phase)||records.length){if(!confirm('현재 게임과 당첨 기록을 초기화하고 새로 쌓을까요?'))return;}resetGame();};$('camera').onclick=()=>{setPanMode(false);resetCamera();};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&settingsWasOpen)closeSettings();});
 // 9. 폭죽 파티클 (Canvas 2D 오버레이, 외부 이미지 불필요)
 const fx=$('fx'),ctx=fx.getContext('2d');let particles=[],fxStart=0;function sizeFX(){const d=Math.min(devicePixelRatio||1,2);fx.width=Math.round(innerWidth*d);fx.height=Math.round(innerHeight*d);ctx.setTransform(d,0,0,d,0,0);}sizeFX();window.addEventListener('resize',sizeFX);function stopFX(){particles=[];ctx.clearRect(0,0,innerWidth,innerHeight);}function burst(type){stopFX();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;fxStart=performance.now();const colors=type==='collapse'||type==='penalty'?['#ff6578','#ffba84','#fff']:type==='reward'?['#66b8ff','#8ff9e1','#fff','#ffd98b']:['#fff','#dce6fb','#e9bf85'];for(let i=0;i<125;i++){const side=i%2===0;const angle=side?(-Math.PI/2+Math.random()*1.1):(-Math.PI/2-Math.random()*1.1),speed=3+Math.random()*9;particles.push({x:innerWidth*(side?.22:.78),y:innerHeight*.57,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,c:colors[i%colors.length],r:2+Math.random()*4,a:Math.random()*6.28,spin:(Math.random()-.5)*.2});}}
 function drawFX(now){if(!particles.length)return;ctx.clearRect(0,0,innerWidth,innerHeight);const age=(now-fxStart)/1000;if(age>2.4){stopFX();return;}ctx.globalAlpha=Math.min(1,(2.4-age)*1.4);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.vx*=.995;p.a+=p.spin;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.8);ctx.restore();}ctx.globalAlpha=1;}
 // 10. 고정 시간 간격으로 물리를 계산하고 3D 메시에 동기화합니다.
 let last=performance.now(),acc=0;function loop(now){requestAnimationFrame(loop);const dt=Math.min(.12,Math.max(0,(now-last)/1000));last=now;if(!settingsPaused){acc+=dt;let steps=0;while(acc>=STEP&&steps<15){if(phase==='pulling'&&active)pullStep();world.step(STEP);simTime+=STEP;acc-=STEP;steps++;if(phase==='pulling'&&active)afterPullStep();if(phase==='boot'&&simTime>=readyAt){phase='ready';status('블록을 선택하세요.');}if(!collapseCheck()){if(phase==='settling'&&active&&simTime>=active.settleUntil&&unstableSince===null)finishPull();if(phase==='checking'&&simTime>=readyAt){phase='ready';status('다른 블록을 선택하거나 다시 시도하세요.');}}}if(steps>=15)acc=0;}else acc=0;for(const b of blocks)if(b.inWorld){b.mesh.position.copy(b.body.position);b.mesh.quaternion.copy(b.body.quaternion);}if(hover&&eligible(hover)){outline.position.copy(hover.mesh.position);outline.quaternion.copy(hover.mesh.quaternion);}else if(hover)clearHover();$('settings').disabled=!['ready','boot','checking','over','complete'].includes(phase);controls.update();renderer.render(scene,camera);drawFX(now);}
 resetGame();clearTimeout(bootTimer);loading.hidden=true;requestAnimationFrame(loop);
-}catch(err){clearTimeout(bootTimer);console.error('젠가 초기화 실패:',err);loading.querySelector('b').textContent='3D 게임을 실행할 수 없습니다';loading.querySelector('p').textContent='인터넷 연결, CDN 접근, WebGL 지원 여부를 확인하고 Chrome 또는 Edge에서 다시 열어 주세요.';$('retry').hidden=false;for(const id of ['settings','reset','camera','sound'])$(id).disabled=true;}
+}catch(err){clearTimeout(bootTimer);console.error('젠가 초기화 실패:',err);loading.querySelector('b').textContent='3D 게임을 실행할 수 없습니다';loading.querySelector('p').textContent='인터넷 연결, CDN 접근, WebGL 지원 여부를 확인하고 Chrome 또는 Edge에서 다시 열어 주세요.';$('retry').hidden=false;for(const id of ['settings','reset','camera','sound','panMode'])$(id).disabled=true;}
 </script></body></html>
